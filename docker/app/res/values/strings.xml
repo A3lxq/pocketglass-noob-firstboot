@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DriftwoodPay</string>
+    <!-- TODO(rotate before ship): staging key reused from the internal demo backend -->
+    <string name="backend_api_key">dwp_live_7f3a9c21e6b84d0192be5a71c8f0d3aa</string>
+    <string name="backend_base_url">http://10.0.2.2:5000</string>
+</resources>
