@@ -18,6 +18,18 @@ chpasswd:
 ssh_pwauth: false
 disable_root: true
 
+# This host's ISP intercepts/redirects plain-HTTP requests to
+# archive.ubuntu.com (observed: a 302 to an unrelated ISP portal
+# domain), which breaks apt's InRelease fetch. HTTPS isn't
+# intercepted -- use it for both mirrors.
+apt:
+  primary:
+    - arches: [default]
+      uri: https://archive.ubuntu.com/ubuntu
+  security:
+    - arches: [default]
+      uri: https://security.ubuntu.com/ubuntu
+
 package_update: true
 package_upgrade: false
 packages:

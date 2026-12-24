@@ -18,7 +18,7 @@ echo "[*] Installing Android SDK build toolchain..."
 export ANDROID_SDK_ROOT=/opt/android-sdk
 sudo mkdir -p "$ANDROID_SDK_ROOT/cmdline-tools"
 if [ ! -d "$ANDROID_SDK_ROOT/cmdline-tools/latest" ]; then
-  curl -sSL -o /tmp/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+  curl -sSL --http1.1 --retry 3 -o /tmp/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
   sudo unzip -q /tmp/cmdline-tools.zip -d "$ANDROID_SDK_ROOT/cmdline-tools"
   sudo mv "$ANDROID_SDK_ROOT/cmdline-tools/cmdline-tools" "$ANDROID_SDK_ROOT/cmdline-tools/latest"
   rm /tmp/cmdline-tools.zip
